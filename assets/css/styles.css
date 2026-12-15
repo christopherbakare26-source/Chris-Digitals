@@ -1745,10 +1745,17 @@ button { font: inherit; color: inherit; }
   scroll-snap-align: start;
 }
 
+.carousel__more {
+  margin-top: 1.6rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
 @media (max-width: 1024px) {
   .carousel__track > .card { flex-basis: calc((100% - 1.15rem) / 2); }
 }
 @media (max-width: 640px) {
   .carousel__track > .card { flex-basis: 86%; }
   .carousel__controls { justify-content: flex-start; }
+  .carousel__more { justify-content: flex-start; }
 }
