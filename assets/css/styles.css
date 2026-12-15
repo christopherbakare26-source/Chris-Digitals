@@ -1689,3 +1689,66 @@ button { font: inherit; color: inherit; }
 @media (max-height: 760px) {
   .float-card { display: none; }
 }
+
+
+/* ---------- 23. Projects carousel ---------- */
+.carousel { position: relative; }
+.carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+.carousel__btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+    color 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.carousel__btn:hover:not(:disabled) {
+  background: rgba(124, 92, 255, 0.16);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: var(--violet-2);
+}
+.carousel__btn:focus-visible {
+  outline: 2px solid var(--violet-2);
+  outline-offset: 3px;
+}
+.carousel__btn:disabled { opacity: 0.35; cursor: default; }
+
+.carousel__track {
+  display: flex;
+  gap: 1.15rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.4rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible {
+  outline: 2px solid var(--violet-2);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+.carousel__track > .card {
+  flex: 0 0 calc((100% - 2.3rem) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1024px) {
+  .carousel__track > .card { flex-basis: calc((100% - 1.15rem) / 2); }
+}
+@media (max-width: 640px) {
+  .carousel__track > .card { flex-basis: 86%; }
+  .carousel__controls { justify-content: flex-start; }
+}

@@ -158,6 +158,58 @@ var SITE_CONFIG = window.CD_CONFIG || {
     });
   }
 
+  /* ---------- Projects carousel ---------- */
+  document.querySelectorAll("[data-carousel]").forEach(function (root) {
+    var track = root.querySelector("[data-carousel-track]");
+    var prev = root.querySelector("[data-carousel-prev]");
+    var next = root.querySelector("[data-carousel-next]");
+    if (!track) return;
+
+    function step() {
+      var card = track.querySelector(".card");
+      if (!card) return track.clientWidth * 0.8;
+      var gap = parseFloat(getComputedStyle(track).columnGap || "0") || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max - 2;
+    }
+
+    if (prev) {
+      prev.addEventListener("click", function () {
+        track.scrollBy({ left: -step(), behavior: "smooth" });
+      });
+    }
+    if (next) {
+      next.addEventListener("click", function () {
+        track.scrollBy({ left: step(), behavior: "smooth" });
+      });
+    }
+
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        track.scrollBy({ left: step(), behavior: "smooth" });
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        track.scrollBy({ left: -step(), behavior: "smooth" });
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (e.key === "End") {
+        e.preventDefault();
+        track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+      }
+    });
+  });
+
   /* ---------- Enquiry form ---------- */
   var form = document.getElementById("enquiry-form");
   if (!form) return;
