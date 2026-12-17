@@ -210,6 +210,43 @@ var SITE_CONFIG = window.CD_CONFIG || {
     });
   });
 
+  /* ---------- Theme switch (light / dark) ----------
+     Persists the visitor's choice in localStorage under "cd-theme". */
+  var THEME_KEY = "cd-theme";
+  var root = document.documentElement;
+  var themeToggles = document.querySelectorAll("[data-theme-toggle]");
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function syncThemeUI() {
+    var isLight = currentTheme() === "light";
+    themeToggles.forEach(function (btn) {
+      var label = isLight ? "Switch to dark mode" : "Switch to light mode";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-pressed", String(isLight));
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isLight ? "#f7f7fb" : "#05060b");
+  }
+
+  function applyTheme(theme) {
+    if (theme === "light") root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    syncThemeUI();
+  }
+
+  themeToggles.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "light" ? "dark" : "light");
+    });
+  });
+
+  syncThemeUI();
+
   /* ---------- Enquiry form ---------- */
   var form = document.getElementById("enquiry-form");
   if (!form) return;
@@ -537,6 +574,7 @@ var SITE_CONFIG = window.CD_CONFIG || {
         }
       });
   });
+
 
   /* ---------- Minimum date = today ---------- */
   var dateInput = form.elements["meetingDate"];
