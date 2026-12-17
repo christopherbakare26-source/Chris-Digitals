@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chris Digitals — public runtime configuration
+   Chris Digitals - public runtime configuration
    --------------------------------------------------------------------------
    This file is loaded in the browser, so it must only ever contain PUBLIC
    values. Nothing here is a secret: a Web3Forms access key is a public

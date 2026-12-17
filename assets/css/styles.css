@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chris Digitals — Christopher Bakare
+   Chris Digitals - Christopher Bakare
    WordPress Developer & Website Designer
    Design system + components
    --------------------------------------------------------------------------
@@ -348,7 +348,7 @@ button { font: inherit; color: inherit; }
 .brand:hover { opacity: 0.88; }
 .brand:active { transform: scale(0.985); }
 
-/* Logo image lockup — replaces the text wordmark in header + footer */
+/* Logo image lockup - replaces the text wordmark in header + footer */
 .brand__logo {
   display: block;
   width: auto;
@@ -1034,7 +1034,7 @@ button { font: inherit; color: inherit; }
   gap: 0.4rem;
 }
 
-/* Real screenshot replacement for .mock — see SETUP-GUIDE.md */
+/* Real screenshot replacement for .mock - see SETUP-GUIDE.md */
 .project__shot {
   width: 100%;
   border-radius: 14px;
@@ -1615,7 +1615,7 @@ button { font: inherit; color: inherit; }
 .booking-slot__text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
 .booking-slot iframe { width: 100%; border: 0; border-radius: 12px; min-height: 620px; }
 
-/* Calendly inline embed — matches the card radius and dark surface. */
+/* Calendly inline embed - matches the card radius and dark surface. */
 .booking-slot__embed { margin-top: 1rem; }
 .booking-slot__embed:empty { display: none; }
 .booking-slot__embed .calendly-inline-widget {
@@ -1924,3 +1924,99 @@ html[data-theme="light"] .mobile-nav a {
   border-bottom-color: rgba(255, 255, 255, 0.09);
 }
 html[data-theme="light"] .mobile-nav a[aria-current="page"] { color: #a78bfa; }
+
+/* ---------- 25. v17 additions: hero subhead, prices, labels, FAQ, text cards ---------- */
+.hero__sub {
+  margin-top: 1.1rem;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.card__price {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: rgba(124, 92, 255, 0.12);
+  color: var(--violet-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.tag--client {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+}
+.tag--concept {
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(124, 92, 255, 0.14);
+  color: var(--violet-2);
+}
+html[data-theme="light"] .tag--client { color: #15803d; }
+html[data-theme="light"] .tag--concept { color: #5b3fd6; }
+
+/* Text based project card (no screenshot available) */
+.card__textshot,
+.project__textshot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  aspect-ratio: 1200 / 545;
+  border-bottom: 1px solid var(--line-strong);
+  background:
+    radial-gradient(120% 120% at 20% 0%, rgba(124, 92, 255, 0.34), transparent 62%),
+    linear-gradient(160deg, rgba(var(--tint-rgb), 0.14), rgba(var(--tint-rgb), 0.05));
+}
+.project__textshot {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.card__textshot-mark,
+.project__textshot-mark {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  color: var(--violet-2);
+  opacity: 1;
+}
+
+/* FAQ */
+.faq {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 52rem;
+}
+.faq__item {
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(var(--tint-rgb), 0.025);
+}
+.faq__q {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+}
+.faq__a {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.card__textshot-word,
+.project__textshot-word {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

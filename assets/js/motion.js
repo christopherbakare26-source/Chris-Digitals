@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chris Digitals — motion layer
+   Chris Digitals - motion layer
    --------------------------------------------------------------------------
    Additive animation only: hero particles, custom cursor, hero mouse
    parallax. No libraries, no layout changes, no content changes.
@@ -178,7 +178,7 @@
   }
 
   /* ======================================================================
-     2. Custom cursor — glowing dot + trailing ring
+     2. Custom cursor - glowing dot + trailing ring
      ====================================================================== */
   function initCursor() {
     if (!finePointer()) return;
@@ -245,7 +245,7 @@
   }
 
   /* ======================================================================
-     3. Hero mouse parallax — gentle drift of the portrait block
+     3. Hero mouse parallax - gentle drift of the portrait block
      ====================================================================== */
   function initHeroParallax() {
     if (!finePointer()) return;

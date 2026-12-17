@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Chris Digitals — site behaviour
+   Chris Digitals - site behaviour
    --------------------------------------------------------------------------
    CONFIGURATION
    Set FORM_ENDPOINT to a real form/booking endpoint to enable direct
    submission (Formspree, Basin, Netlify Forms, a Google Apps Script Web App,
    or your own PHP handler). Leave it empty ("") and the form falls back to
-   composing a pre-filled email in the visitor's mail client — which works
+   composing a pre-filled email in the visitor's mail client - which works
    with no backend at all, but requires the visitor to press Send.
 
    See SETUP-GUIDE.md for step-by-step instructions.
@@ -390,7 +390,7 @@ var SITE_CONFIG = window.CD_CONFIG || {
 
   function buildEmailBody(data) {
     return [
-      "New discovery call request — chrisdigitals.com",
+      "New discovery call request, chrisdigitals.com",
       "",
       "Name: " + (data.fullName || ""),
       "Email: " + (data.email || ""),
@@ -463,13 +463,13 @@ var SITE_CONFIG = window.CD_CONFIG || {
     // Honeypot: a hidden field only a bot would fill in.
     var honey = form.elements["company_website"];
     if (honey && String(honey.value || "").trim()) {
-      setStatus("ok", "<strong>Thank you — your request has been received.</strong>");
+      setStatus("ok", "<strong>Thank you, your request has been received.</strong>");
       return;
     }
 
     // Time trap.
     if (Date.now() - formRenderedAt < MIN_FILL_MS) {
-      setStatus("err", "That was a little too quick — please take a moment and submit again.");
+      setStatus("err", "That was a little too quick, please take a moment and submit again.");
       return;
     }
 
@@ -490,7 +490,7 @@ var SITE_CONFIG = window.CD_CONFIG || {
 
     // Not configured yet: say so honestly instead of faking a send.
     // A key that is empty, whitespace, or still the guide's placeholder text
-    // counts as "not configured" — otherwise the form would POST a bogus key
+    // counts as "not configured" - otherwise the form would POST a bogus key
     // and show a confusing provider error instead of this clear notice.
     if (!SITE_CONFIG.FORM_ENDPOINT || !hasRealAccessKey()) {
       setStatus(
@@ -511,7 +511,7 @@ var SITE_CONFIG = window.CD_CONFIG || {
     // Web3Forms expects a flat JSON body with the access key included.
     var payload = {
       access_key: SITE_CONFIG.FORM_ACCESS_KEY,
-      subject: "New project enquiry — " + (data.fullName || "Website visitor"),
+      subject: "New project enquiry, " + (data.fullName || "Website visitor"),
       from_name: "Chris Digitals website",
       replyto: data.email,
       fullName: data.fullName,
@@ -536,8 +536,8 @@ var SITE_CONFIG = window.CD_CONFIG || {
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (body) {
           // Web3Forms answers {"success": true, ...} on delivery. Anything
-          // else — a non-2xx status, success:false, or a body we could not
-          // parse — is treated as a failure so we never claim a send that
+          // else - a non-2xx status, success:false, or a body we could not
+          // parse - is treated as a failure so we never claim a send that
           // did not happen.
           if (!res.ok || body.success !== true) {
             throw new Error(body.message || ("Request failed with status " + res.status));
@@ -551,7 +551,7 @@ var SITE_CONFIG = window.CD_CONFIG || {
         formRenderedAt = Date.now();
         setStatus(
           "ok",
-          "<strong>Thank you — your enquiry has been sent.</strong><br>" +
+          "<strong>Thank you, your enquiry has been sent.</strong><br>" +
           "Christopher will reply to <strong>" + data.email + "</strong> within one business day. " +
           "If you'd like to pick a time right now, " +
           "<a href=\"#\" data-calendly style=\"color:inherit;text-decoration:underline\">book a discovery call</a>."
