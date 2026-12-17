@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Chris Digitals - v18 additions
+   --------------------------------------------------------------------------
+   1. Footer scrolling wordmark ("CHRIS DIGITALS")
+   2. FAQ accordion (details/summary variant)
+   3. Chatbot launcher + panel (local, scripted knowledge base)
+
+   These rules only ADD new components. No existing selector is redefined,
+   so the v17 look stays exactly as it was.
+   ========================================================================== */
+
+/* ---------- 1. Footer marquee ---------- */
+.footer-marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--navy-2);
+  padding-block: clamp(0.6rem, 1.1vw, 1rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.footer-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: footer-marquee-scroll 34s linear infinite;
+}
+.footer-marquee:hover .footer-marquee__track { animation-play-state: paused; }
+.footer-marquee__group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(1.4rem, 3vw, 3rem);
+  padding-right: clamp(1.4rem, 3vw, 3rem);
+}
+.footer-marquee__word {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--violet-2);
+}
+.footer-marquee__dot {
+  width: clamp(0.45rem, 0.8vw, 0.8rem);
+  height: clamp(0.45rem, 0.8vw, 0.8rem);
+  border-radius: 50%;
+  background: rgba(var(--tint-rgb), 0.18);
+  flex: 0 0 auto;
+}
+
+@keyframes footer-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-marquee__track { animation: none; }
+}
+
+/* ---------- 2. FAQ as a disclosure list (optional variant) ---------- */
+.faq__item details { margin: 0; }
+.faq__item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--violet-2);
+  margin-top: 0.25rem;
+}
+.faq__item details[open] summary::after { content: "\2212"; }
+
+/* ---------- 3. Chatbot ---------- */
+.cd-chat {
+  position: fixed;
+  right: clamp(0.9rem, 3vw, 1.6rem);
+  bottom: clamp(0.9rem, 3vw, 1.6rem);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+.cd-chat > * { pointer-events: auto; }
+
+.cd-chat__launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.05rem 0.72rem 0.85rem;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--violet-deep) 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  box-shadow: 0 16px 34px -12px var(--violet-glow), 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.cd-chat__launcher:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -14px var(--violet-glow), 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.cd-chat__launcher svg { flex-shrink: 0; }
+.cd-chat__launcher-label { white-space: nowrap; }
+.cd-chat__launcher[aria-expanded="true"] .cd-chat__icon-open { display: none; }
+.cd-chat__launcher[aria-expanded="false"] .cd-chat__icon-close { display: none; }
+
+.cd-chat__panel {
+  width: min(23rem, calc(100vw - 2.4rem));
+  max-height: min(31rem, calc(100vh - 8rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--navy-2);
+  box-shadow: 0 30px 70px -20px var(--shadow-strong), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.cd-chat__panel[hidden] { display: none; }
+
+.cd-chat__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(124, 92, 255, 0.04));
+}
+.cd-chat__head-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+.cd-chat__head-sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cd-chat__close {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(var(--tint-rgb), 0.04);
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cd-chat__close:hover { color: var(--violet-2); border-color: rgba(167, 139, 250, 0.5); }
+
+.cd-chat__log {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  overscroll-behavior: contain;
+}
+.cd-chat__msg {
+  max-width: 88%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.cd-chat__msg--bot {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  background: rgba(var(--tint-rgb), 0.04);
+  color: var(--text-soft);
+}
+.cd-chat__msg--bot a { color: var(--violet-2); text-decoration: underline; }
+.cd-chat__msg--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--violet-deep) 100%);
+  color: #ffffff;
+}
+
+.cd-chat__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1.1rem 0.6rem;
+}
+.cd-chat__quick button {
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 999px;
+  background: rgba(124, 92, 255, 0.12);
+  color: var(--violet-2);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.32rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.cd-chat__quick button:hover {
+  background: rgba(124, 92, 255, 0.22);
+  border-color: rgba(167, 139, 250, 0.7);
+}
+
+.cd-chat__form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border-top: 1px solid var(--line);
+  background: var(--navy-3);
+}
+.cd-chat__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--field-bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+}
+.cd-chat__input::placeholder { color: var(--muted); }
+.cd-chat__input:focus {
+  outline: none;
+  border-color: rgba(167, 139, 250, 0.7);
+  background: var(--field-bg-focus);
+}
+.cd-chat__send {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--violet-deep) 100%);
+  color: #ffffff;
+  cursor: pointer;
+}
+.cd-chat__send:hover { filter: brightness(1.1); }
+.cd-chat__send svg { display: block; }
+
+@media (max-width: 640px) {
+  .cd-chat__launcher { padding: 0.78rem; }
+  .cd-chat__launcher-label { display: none; }
+  .cd-chat__panel { max-height: min(27rem, calc(100vh - 6.5rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-chat__launcher,
+  .cd-chat__launcher:hover { transition: none; transform: none; }
+}
