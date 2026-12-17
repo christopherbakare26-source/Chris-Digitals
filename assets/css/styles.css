@@ -1873,3 +1873,54 @@ html[data-theme="light"] .cursor-ring { border-color: rgba(106, 72, 245, 0.55); 
 @media (max-width: 860px) {
   .theme-toggle { width: 40px; height: 40px; }
 }
+
+/* ---------- 25. Header lock (same header in light + dark) ----------
+   In light mode the header keeps the dark palette: dark background,
+   light nav links, purple active indicator. Everything else still
+   follows the active theme. */
+html[data-theme="light"] .site-header {
+  background: rgba(5, 6, 11, 0.55);
+  border-bottom-color: transparent;
+}
+html[data-theme="light"] .site-header.is-scrolled {
+  background: rgba(5, 6, 11, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+html[data-theme="light"] .site-header .nav__link { color: #c9cddb; }
+html[data-theme="light"] .site-header .nav__link:hover {
+  color: #f3f4f8;
+  background: rgba(255, 255, 255, 0.05);
+}
+html[data-theme="light"] .site-header .nav__link[aria-current="page"] { color: #f3f4f8; }
+html[data-theme="light"] .site-header .nav__link[aria-current="page"]::after { background: #7c5cff; }
+
+/* Header logo stays the white artwork in both themes. */
+html[data-theme="light"] .site-header .brand__logo { content: url("../images/logo-header.png"); }
+
+/* Header controls sit on the dark bar, so keep them light-on-dark. */
+html[data-theme="light"] .site-header .theme-toggle {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f3f4f8;
+}
+html[data-theme="light"] .site-header .theme-toggle:hover {
+  background: rgba(124, 92, 255, 0.14);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #a78bfa;
+}
+html[data-theme="light"] .site-header .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+}
+html[data-theme="light"] .site-header .nav-toggle span { background: #f3f4f8; }
+
+/* Mobile drawer matches the dark header. */
+html[data-theme="light"] .mobile-nav {
+  background: rgba(8, 9, 17, 0.98);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+html[data-theme="light"] .mobile-nav a {
+  color: #c9cddb;
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+html[data-theme="light"] .mobile-nav a[aria-current="page"] { color: #a78bfa; }
