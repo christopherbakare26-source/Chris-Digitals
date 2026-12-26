@@ -1,6 +1,6 @@
 # Chris Digitals — Portfolio Website
 
-Portfolio website for **Christopher Bakare** — WordPress Developer & Website Designer (Chris Digitals), Akure, Nigeria.
+Portfolio website for **Christopher Bakare** — WordPress Developer & Website Designer (Chris Digitals), Lagos, Nigeria.
 
 A static, five-page site built with hand-written HTML, CSS and vanilla JavaScript. No build step, no framework, no dependencies to install — open `index.html` and it runs.
 
@@ -8,11 +8,42 @@ A static, five-page site built with hand-written HTML, CSS and vanilla JavaScrip
 
 | File | Page |
 |---|---|
-| `index.html` | Home — hero, services preview, featured work, why-work-with-me, testimonial, CTA |
+| `index.html` | Home — hero, services preview, featured work carousel, why-work-with-me, testimonial, FAQ, CTA |
 | `about.html` | About — story, full technical skills, timeline |
-| `services.html` | Services — all eight services in detail |
-| `work.html` | Work — the three portfolio projects with screenshots and live links |
+| `services.html` | Services — all services in detail |
+| `work.html` | Work — 16 projects: 5 real client projects first, then 1 service project, then 10 design concept mockups |
 | `contact.html` | Contact — enquiry form and booking panel |
+
+## Work page — 16 projects
+
+The Work page (and the homepage carousel) is ordered so real client work comes first:
+
+**Real Client Work (5)**
+
+1. Alevon Green
+2. English Rose Language Centre
+3. All Things Restored
+4. Attic Zipper
+5. RVA Construction Services
+
+**Service Project (1)**
+
+6. Website Quick Fix, Landing Page & Local SEO
+
+**Design Concept mockups (10)**
+
+7. SnapShop
+8. LuxeFind
+9. FreshMart
+10. TrendyCart
+11. BazaarHub
+12. Marketly
+13. ShopSphere
+14. MetroMove
+15. EcoRide
+16. TurboRide
+
+Each project card carries a label — `Real Client Work`, `Service Project` or `Design Concept` — so visitors can tell real client work from concept mockups at a glance.
 
 ## Structure
 
@@ -25,19 +56,30 @@ A static, five-page site built with hand-written HTML, CSS and vanilla JavaScrip
 ├── contact.html
 ├── robots.txt
 ├── sitemap.xml
+├── SETUP-GUIDE.md
 └── assets/
     ├── css/
-    │   └── styles.css        # all styling, design tokens at the top
+    │   ├── styles.css        # all styling, design tokens at the top
+    │   ├── motion.css        # scroll/reveal motion
+    │   └── chatbot.css       # chatbot widget styling
     ├── js/
-    │   └── app.js            # nav, reveals, form handling, config flags
+    │   ├── app.js            # nav, reveals, form handling, config flags
+    │   ├── config.js         # public runtime config (form key, Calendly URL)
+    │   ├── motion.js         # scroll/reveal behaviour
+    │   └── chatbot.js        # on-site chatbot (portfolio, services, contact answers)
     └── images/
-        ├── logo-header.png   # header logo (wordmark, no tagline)
-        ├── logo-footer.png   # footer logo (full lockup with tagline)
+        ├── logo-header.png / logo-header-light.png
+        ├── logo-footer.png / logo-footer-light.png
         ├── chris-digitals-logo.png  # original full-resolution source
         ├── christopher-bakare.png   # portrait
         ├── project-alevongreen.jpg
+        ├── project-english-rose.jpg
+        ├── project-all-things-restored.jpg
+        ├── project-attic-zipper.jpg
+        ├── project-attic-zipper-mobile.jpg
         ├── project-rva.jpg
-        └── project-english-rose.jpg
+        ├── project-quick-fix.jpg
+        └── project-<concept>.jpg    # 10 design concept mockups
 ```
 
 ## Running locally
@@ -59,12 +101,13 @@ To publish with GitHub Pages: **Settings → Pages → Source: Deploy from a bra
 
 ## Configuration
 
-Two values in `assets/js/app.js` control the enquiry flow:
+Public runtime values live in `assets/js/config.js`:
 
-- `FORM_ENDPOINT` — POST endpoint for the contact form (Formspree, Basin, etc.). While empty, the form falls back to opening the visitor's mail client with all fields pre-filled and addressed to the site owner.
-- `BOOKING_URL` — an embeddable booking link (e.g. Cal.com). While empty, the booking panel shows the preferred date/time fields collected by the form instead.
+- `FORM_ENDPOINT` / `FORM_ACCESS_KEY` — Web3Forms endpoint and access key for the contact form. The form submits directly from the page and shows a success message only on confirmed delivery.
+- `OWNER_EMAIL` — where enquiries are delivered (also used in error messages).
+- `CALENDLY_URL` / `CALENDLY_BRAND` — the public Calendly booking page used by the popup and inline embed.
 
-**Email notifications require one of these to be configured** — the raw static form does not send mail on its own.
+`assets/js/app.js` also carries `FORM_ENDPOINT` / `FORM_ACCESS_KEY` defaults; the values in `config.js` are the live ones.
 
 ## Editing
 
@@ -72,6 +115,7 @@ Two values in `assets/js/app.js` control the enquiry flow:
 - **Copy** — edit the HTML directly; each page has commented section markers (`<!-- ============ HERO ============ -->`).
 - **Images** — replace files in `assets/images/` keeping the same filenames.
 - **New project** — copy a project `<article>` block in `work.html` and update the image, title, description, tags and links.
+- **Chatbot answers** — edit the answer set in `assets/js/chatbot.js`.
 
 ## Canonical domain
 
