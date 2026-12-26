@@ -22,7 +22,7 @@
     {
       keys: ["who is christopher", "who is chris", "about christopher", "about you", "who are you", "your name", "founder"],
       reply:
-        "Christopher Bakare is a website designer and brand identity designer based in Lagos, Nigeria, and the founder of Chris Digitals.\n\nHe has 4 years of WordPress experience and works with clients worldwide, remotely."
+        "Christopher Bakare is a website designer and brand identity designer based in Akure, Ondo State, Nigeria, and the founder of Chris Digitals.\n\nHe has 4 years of WordPress experience and works with clients worldwide, remotely."
     },
     {
       keys: ["what does chris digitals do", "what do you do", "services", "what services", "offer", "help with"],
@@ -40,9 +40,9 @@
         "WordPress is the main platform. Builds use Divi 5, Kadence, Elementor Pro, WPBakery, Gutenberg, WooCommerce and ACF, chosen to fit the project rather than forced on it.\n\nSites are built so your team can edit pages without breaking the design."
     },
     {
-      keys: ["remote", "location", "where are you", "lagos", "nigeria", "timezone", "time zone", "available", "hire", "role"],
+      keys: ["remote", "location", "where are you", "akure", "nigeria", "timezone", "time zone", "available", "hire", "role"],
       reply:
-        "Based in Lagos, Nigeria (WAT, UTC+1) and available for new projects and remote design roles worldwide.\n\nMost communication happens over email, WhatsApp or a scheduled call, whichever suits you."
+        "Based in Akure, Ondo State, Nigeria (WAT, UTC+1) and available for new projects and remote design roles worldwide.\n\nMost communication happens over email, WhatsApp or a scheduled call, whichever suits you."
     },
     {
       keys: ["how long", "timeline", "turnaround", "deadline", "duration", "when can you start"],
@@ -62,7 +62,7 @@
     {
       keys: ["portfolio", "work", "projects", "examples", "case study", "case studies", "behance", "see your work"],
       reply:
-        "Real client work includes Alevon Green, English Rose Language Centre, All Things Restored, Attic Zipper and RVA Construction Services.\n\nThe rest of the portfolio, including clearly labelled Design Concept mockups, is on the Work page and on Behance: behance.net/christobakare"
+        "Real client work includes Alevon Green, English Rose Language Centre, All Things Restored, Attic Zipper and RVA Construction Services.\n\nThe rest of the portfolio, including clearly labelled Design Concept mockups, is on the Work page and on Behance: behance.net/christopherbakare"
     },
     {
       keys: ["concept", "mockup", "mockups", "snapshop", "luxefind", "metromove", "fake", "real client"],
@@ -102,7 +102,7 @@
     {
       keys: ["linkedin", "social", "profile", "connect"],
       reply:
-        "You can connect on LinkedIn: linkedin.com/in/christopherbakare\nAnd see the portfolio on Behance: behance.net/christobakare"
+        "You can connect on LinkedIn: linkedin.com/in/christopherbakare\nAnd see the portfolio on Behance: behance.net/christopherbakare"
     },
     {
       keys: ["thanks", "thank you", "cheers", "great", "ok", "okay"],

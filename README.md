@@ -1,6 +1,6 @@
 # Chris Digitals — Portfolio Website
 
-Portfolio website for **Christopher Bakare** — WordPress Developer & Website Designer (Chris Digitals), Lagos, Nigeria.
+Portfolio website for **Christopher Bakare** — WordPress Developer & Website Designer (Chris Digitals), Akure, Ondo State, Nigeria.
 
 A static, five-page site built with hand-written HTML, CSS and vanilla JavaScript. No build step, no framework, no dependencies to install — open `index.html` and it runs.
 

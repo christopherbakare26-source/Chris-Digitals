@@ -83,7 +83,7 @@ secret in `config.js` — that file is downloaded by every visitor.
 ## Part 1 — Calendly, Google Calendar and Google Meet
 
 Your booking URL is already live on the site:
-`https://calendly.com/christopherbakare26/30min`
+`https://calendly.com/christopherbakare014/intro-call`
 
 The popup and the inline calendar on the contact page both load it. What remains
 is connecting the **right Google account** and turning on **Google Meet**.
@@ -125,7 +125,7 @@ not generate or paste links. The link is added to:
 
 ### 1d. Verify it works
 
-1. Open `https://calendly.com/christopherbakare26/30min` in a private window.
+1. Open `https://calendly.com/christopherbakare014/intro-call` in a private window.
 2. Book a slot using a different email address you can check.
 3. Confirm the event appears on the **`christopherbakare26@gmail.com`** calendar.
 4. Confirm the event has a **Google Meet** link.

@@ -25,7 +25,7 @@ window.CD_CONFIG = {
   /* ---- Calendly booking ----------------------------------------------
      Public booking page. The brand query string themes the popup and the
      inline embed to the site's black-and-purple palette.                  */
-  CALENDLY_URL: "https://calendly.com/christopherbakare26/30min",
+  CALENDLY_URL: "https://calendly.com/christopherbakare014/intro-call",
   CALENDLY_BRAND:
     "background_color=05060b&text_color=f5f3ff&primary_color=7c5cff&hide_gdpr_banner=1"
 };
