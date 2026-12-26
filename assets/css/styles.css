@@ -1711,7 +1711,7 @@ button { font: inherit; color: inherit; }
   .hero__meta { gap: 0.6rem 1.2rem; }
   .float-card { padding: 0.55rem 0.6rem; border-radius: 12px; }
   .float-card--a { left: -5%; top: 1%; width: 112px; }
-  .float-card--b { right: -5%; bottom: 13%; width: 128px; }
+  .float-card--b { right: 0; bottom: 27%; width: 128px; }
   .float-card__label { font-size: 0.52rem; margin-bottom: 0.35rem; }
   .float-card__row { font-size: 0.6rem; gap: 0.35rem; }
   .float-card__row + .float-card__row { margin-top: 0.3rem; }
