@@ -298,6 +298,63 @@
   }
 
   /* ======================================================================
+     4. Hero floating cards - subtle depth parallax (orbit itself is CSS)
+     ====================================================================== */
+  function initFloatParallax() {
+    if (!finePointer()) return;
+
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+
+    var cards = hero.querySelectorAll(".float-card");
+    if (!cards.length) return;
+
+    var targetX = 0;
+    var targetY = 0;
+    var curX = 0;
+    var curY = 0;
+    var active = false;
+
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      active = true;
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", function () {
+      targetX = 0;
+      targetY = 0;
+      active = true;
+    });
+
+    tickers.push(function () {
+      if (!active) return;
+      curX += (targetX - curX) * 0.07;
+      curY += (targetY - curY) * 0.07;
+
+      if (Math.abs(curX - targetX) < 0.01 && Math.abs(curY - targetY) < 0.01) {
+        curX = targetX;
+        curY = targetY;
+        if (targetX === 0 && targetY === 0) {
+          for (var i = 0; i < cards.length; i++) {
+            cards[i].style.removeProperty("--px");
+            cards[i].style.removeProperty("--py");
+          }
+          active = false;
+          return;
+        }
+      }
+
+      for (var j = 0; j < cards.length; j++) {
+        var depth = j === 0 ? 1 : -1;
+        cards[j].style.setProperty("--px", (curX * 7 * depth).toFixed(2) + "px");
+        cards[j].style.setProperty("--py", (curY * 5 * depth).toFixed(2) + "px");
+      }
+    });
+  }
+
+  /* ======================================================================
      Boot
      ====================================================================== */
   function boot() {
@@ -305,6 +362,7 @@
     initParticles();
     initCursor();
     initHeroParallax();
+    initFloatParallax();
     startLoop();
   }
 
