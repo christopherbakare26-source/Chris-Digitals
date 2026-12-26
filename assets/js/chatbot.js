@@ -67,7 +67,7 @@
     {
       keys: ["concept", "mockup", "mockups", "snapshop", "luxefind", "metromove", "fake", "real client"],
       reply:
-        "Real client work is labelled Real Client Work. SnapShop, LuxeFind, MetroMove and the other app UI mockups are labelled Design Concept, they are concept work and not client projects.\n\nYou can see the labels on the Work page."
+        "Real client work is labelled Real Client Work: Alevon Green, English Rose Language Centre, All Things Restored, Attic Zipper and RVA Construction Services.\n\nWebsite Quick Fix, Landing Page and Local SEO is labelled Service Project. SnapShop, LuxeFind, MetroMove and the other app UI mockups are labelled Design Concept, they are concept work and not client projects.\n\nYou can see the labels on the Work page."
     },
     {
       keys: ["logo", "brand", "branding", "identity", "brand guidelines"],
