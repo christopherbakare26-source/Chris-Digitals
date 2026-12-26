@@ -1735,7 +1735,9 @@ button { font: inherit; color: inherit; }
   padding-bottom: 0.35rem;
 }
 @media (max-width: 640px) {
+  .project__proof { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .project__proof-img { width: 104px; }
+  .project__proof-cap { padding-bottom: 0; }
 }
 
 /* ---------- 22. Floating WhatsApp button ---------- */
