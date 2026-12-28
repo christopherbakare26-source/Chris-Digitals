@@ -39,10 +39,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=23">
+<link rel="stylesheet" href="assets/css/styles.css?v=24">
 <!-- v14: light/dark theme switch -->
 <link rel="stylesheet" href="assets/css/motion.css?v=17">
-<link rel="stylesheet" href="assets/css/chatbot.css?v=18">
+<link rel="stylesheet" href="assets/css/chatbot.css?v=19">
 
 <script type="application/ld+json">
 {
@@ -460,6 +460,13 @@
         </p>
       </div>
 
+      <div class="work-filters" role="tablist" aria-label="Filter projects by category" data-work-filters>
+        <button class="work-filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="work-filter" type="button" role="tab" aria-selected="false" data-filter="website">Website</button>
+        <button class="work-filter" type="button" role="tab" aria-selected="false" data-filter="uiux">UI/UX</button>
+        <button class="work-filter" type="button" role="tab" aria-selected="false" data-filter="graphics">Graphics</button>
+      </div>
+
       <div class="carousel" data-carousel>
         <div class="carousel__controls">
           <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous projects">
@@ -471,7 +478,7 @@
         </div>
 
         <div class="carousel__track" data-carousel-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected projects">
-          <article class="card reveal" style="padding:0;overflow:hidden">
+          <article class="card reveal" data-category="website" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://alevongreen.com/services/tree-trimming/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Alevongreen tree trimming services website">
             <img class="card__shot" src="assets/images/project-alevongreen.jpg" alt="Alevongreen Landscaping Services website, tree trimming services in Florida" width="1200" height="546" loading="lazy" decoding="async">
           </a>
@@ -496,7 +503,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="website" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://englishroselanguagecentre.com" target="_blank" rel="noopener noreferrer" aria-label="Visit The English Rose Language Centre website">
             <img class="card__shot" src="assets/images/project-english-rose.jpg" alt="The English Rose Language Centre website, logo and homepage banner" width="1200" height="585" loading="lazy" decoding="async">
           </a>
@@ -521,7 +528,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="website" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259971943/All-Things-Restored-Kadence-Blog-Website-Design" target="_blank" rel="noopener noreferrer" aria-label="View All Things Restored on Behance">
             <img class="card__shot" src="assets/images/project-all-things-restored.jpg" alt="All Things Restored Kadence blog website design, article layout and homepage" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -545,7 +552,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="website" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="work.html#attic-zipper" aria-label="View the Attic Zipper project">
             <img class="card__shot" src="assets/images/project-attic-zipper.jpg" alt="Attic Zipper website homepage, hero headline Shut Your Attic Hole with Learn More and Buy Now buttons and an open attic hatch photo" width="1200" height="654" loading="lazy" decoding="async">
           </a>
@@ -569,7 +576,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="website" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://rvaconstructionservices.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the RVA Construction Services website">
             <img class="card__shot" src="assets/images/project-rva.jpg" alt="RVA Construction Services website, RVA logo and estimate request page" width="1200" height="577" loading="lazy" decoding="async">
           </a>
@@ -594,7 +601,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="website" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259786215/Website-Quick-Fix-Landing-Page-Local-SEO" target="_blank" rel="noopener noreferrer" aria-label="View Website Quick Fix, Landing Page &amp; Local SEO on Behance">
             <img class="card__shot" src="assets/images/project-quick-fix.jpg" alt="Website Quick Fix, Landing Page and Local SEO project cover" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -618,7 +625,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259779189/SnapShop-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View SnapShop on Behance">
             <img class="card__shot" src="assets/images/project-snapshop.jpg" alt="SnapShop mobile marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -642,7 +649,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259778863/LuxeFind-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View LuxeFind on Behance">
             <img class="card__shot" src="assets/images/project-luxefind.jpg" alt="LuxeFind mobile luxury marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -666,7 +673,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259778583/FreshMart-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View FreshMart on Behance">
             <img class="card__shot" src="assets/images/project-freshmart.jpg" alt="FreshMart mobile grocery marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -690,7 +697,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259778203/TrendyCart-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View TrendyCart on Behance">
             <img class="card__shot" src="assets/images/project-trendycart.jpg" alt="TrendyCart mobile marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -714,7 +721,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259777873/BazaarHub-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View BazaarHub on Behance">
             <img class="card__shot" src="assets/images/project-bazaarhub.jpg" alt="BazaarHub mobile marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -738,7 +745,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259777503/Marketly-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View Marketly on Behance">
             <img class="card__shot" src="assets/images/project-marketly.jpg" alt="Marketly mobile marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -762,7 +769,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259777173/ShopSphere-Mobile-Marketplace-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View ShopSphere on Behance">
             <img class="card__shot" src="assets/images/project-shopsphere.jpg" alt="ShopSphere mobile marketplace app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -786,7 +793,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259776801/MetroMove-Mobile-Ride-Hailing-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View MetroMove on Behance">
             <img class="card__shot" src="assets/images/project-metromove.jpg" alt="MetroMove mobile ride-hailing app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -810,7 +817,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259776525/EcoRide-Mobile-Ride-Hailing-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View EcoRide on Behance">
             <img class="card__shot" src="assets/images/project-ecoride.jpg" alt="EcoRide mobile ride-hailing app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -834,7 +841,7 @@
           </div>
         </article>
 
-        <article class="card reveal" style="padding:0;overflow:hidden">
+        <article class="card reveal" data-category="uiux" style="padding:0;overflow:hidden">
           <a class="card__shot-link" href="https://www.behance.net/gallery/259776147/TurboRide-Mobile-Ride-Hailing-App-UI-Mockup" target="_blank" rel="noopener noreferrer" aria-label="View TurboRide on Behance">
             <img class="card__shot" src="assets/images/project-turboride.jpg" alt="TurboRide mobile ride-hailing app UI mockup, three screens" width="1200" height="545" loading="lazy" decoding="async">
           </a>
@@ -858,6 +865,7 @@
           </div>
         </article>
         </div>
+        <p class="work-filter-empty" data-work-empty hidden>No projects in this category yet.</p>
       </div>
 
       <div class="carousel__more reveal">
@@ -1085,7 +1093,7 @@
 
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/motion.js?v=23" defer></script>
-<script src="assets/js/app.js?v=17" defer></script>
+<script src="assets/js/app.js?v=18" defer></script>
 <script src="assets/js/chatbot.js?v=19" defer></script>
 </body>
 </html>

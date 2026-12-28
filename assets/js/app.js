@@ -166,7 +166,7 @@ var SITE_CONFIG = window.CD_CONFIG || {
     if (!track) return;
 
     function step() {
-      var card = track.querySelector(".card");
+      var card = track.querySelector(".card:not([hidden])");
       if (!card) return track.clientWidth * 0.8;
       var gap = parseFloat(getComputedStyle(track).columnGap || "0") || 0;
       return card.getBoundingClientRect().width + gap;
@@ -207,6 +207,42 @@ var SITE_CONFIG = window.CD_CONFIG || {
         e.preventDefault();
         track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
       }
+    });
+  });
+
+  /* ---------- Projects category filter ---------- */
+  document.querySelectorAll("[data-work-filters]").forEach(function (bar) {
+    var section = bar.closest("section") || document;
+    var track = section.querySelector("[data-carousel-track]");
+    var empty = section.querySelector("[data-work-empty]");
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll(".card"));
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll("[data-filter]"));
+
+    function applyFilter(value) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = value === "all" || card.getAttribute("data-category") === value;
+        card.hidden = !match;
+        if (match) {
+          shown++;
+          card.classList.add("is-in");
+        }
+      });
+      if (empty) empty.hidden = shown > 0;
+      track.scrollLeft = 0;
+      track.dispatchEvent(new Event("scroll"));
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        applyFilter(btn.getAttribute("data-filter") || "all");
+      });
     });
   });
 

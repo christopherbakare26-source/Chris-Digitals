@@ -85,7 +85,7 @@
 .cd-chat {
   position: fixed;
   right: clamp(0.9rem, 3vw, 1.6rem);
-  bottom: clamp(0.9rem, 3vw, 1.6rem);
+  bottom: clamp(1.6rem, 4.5vw, 2.6rem);
   z-index: 95;
   display: flex;
   flex-direction: column;
