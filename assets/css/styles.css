@@ -1150,6 +1150,84 @@ button { font: inherit; color: inherit; }
 }
 .quote__date { font-size: 0.78rem; color: var(--muted); }
 
+/* ---------- 12b. Reviews slider (v25) ---------- */
+.reviews { max-width: 56rem; margin-inline: auto; }
+.reviews__viewport { overflow: hidden; }
+.reviews__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.reviews__track::-webkit-scrollbar { display: none; }
+.reviews__track:focus-visible {
+  outline: 2px solid var(--violet-2);
+  outline-offset: 4px;
+  border-radius: var(--radius-xl);
+}
+.reviews__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+  display: flex;
+}
+.reviews__slide .quote { width: 100%; max-width: none; margin: 0; }
+
+.reviews__stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.28rem;
+  margin-bottom: 1.1rem;
+  color: #f5b942;
+}
+.reviews__stars svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+
+.reviews__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.reviews__btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(var(--tint-rgb), 0.03);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+    color 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.reviews__btn:hover:not(:disabled) {
+  background: rgba(124, 92, 255, 0.16);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: var(--violet-2);
+}
+.reviews__btn:focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; }
+.reviews__btn:disabled { opacity: 0.35; cursor: default; }
+
+.reviews__dots { display: flex; align-items: center; gap: 0.45rem; }
+.reviews__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: width 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.reviews__dot.is-active { width: 22px; background: var(--violet); }
+
 /* ---------- 13. CTA band ---------- */
 .cta-band {
   position: relative;
@@ -1698,7 +1776,10 @@ button { font: inherit; color: inherit; }
   .nav-toggle { display: grid; }
   .header__actions .btn { display: none; }
   .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .brand__logo { height: 38px; }
+  /* v25: larger, readable logo on mobile; tighter header gap keeps the
+     theme toggle and menu button aligned and uncrowded. */
+  .header__inner { gap: 0.75rem; }
+  .brand__logo { height: 48px; }
 }
 
 @media (max-width: 640px) {
@@ -1740,6 +1821,14 @@ button { font: inherit; color: inherit; }
 .project__shot-link { display: block; }
 .project__shot-link .project__shot { transition: transform 0.5s var(--ease); }
 .project__shot-link:hover .project__shot { transform: translateY(-4px) scale(1.008); }
+
+/* v25: 4-up gallery for the Life Coach graphics project */
+.project__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.project__gallery .project__shot { width: 100%; height: auto; }
 
 /* Mobile proof shot beside the desktop screenshot */
 .project__proof {

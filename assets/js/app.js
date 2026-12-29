@@ -246,6 +246,69 @@ var SITE_CONFIG = window.CD_CONFIG || {
     });
   });
 
+  /* ---------- Reviews slider (v25) ---------- */
+  document.querySelectorAll("[data-reviews]").forEach(function (root) {
+    var track = root.querySelector("[data-reviews-track]");
+    var prev = root.querySelector("[data-reviews-prev]");
+    var next = root.querySelector("[data-reviews-next]");
+    var dotsWrap = root.querySelector("[data-reviews-dots]");
+    if (!track) return;
+
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".reviews__slide"));
+    if (!slides.length) return;
+
+    var dots = [];
+    if (dotsWrap) {
+      slides.forEach(function (slide, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "reviews__dot";
+        dot.setAttribute("aria-label", "Show review " + (i + 1) + " of " + slides.length);
+        dot.addEventListener("click", function () {
+          track.scrollTo({ left: slide.offsetLeft, behavior: "smooth" });
+        });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    function currentIndex() {
+      var best = 0;
+      var bestDist = Infinity;
+      slides.forEach(function (slide, i) {
+        var dist = Math.abs(slide.offsetLeft - track.scrollLeft);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      return best;
+    }
+
+    function update() {
+      var i = currentIndex();
+      dots.forEach(function (dot, n) {
+        dot.classList.toggle("is-active", n === i);
+        dot.setAttribute("aria-current", n === i ? "true" : "false");
+      });
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= slides.length - 1;
+    }
+
+    function goTo(i) {
+      var target = slides[Math.max(0, Math.min(slides.length - 1, i))];
+      if (target) track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    }
+
+    if (prev) prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
+    if (next) next.addEventListener("click", function () { goTo(currentIndex() + 1); });
+
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(currentIndex() + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIndex() - 1); }
+    });
+    update();
+  });
+
   /* ---------- Theme switch (light / dark) ----------
      Persists the visitor's choice in localStorage under "cd-theme". */
   var THEME_KEY = "cd-theme";
